@@ -7,10 +7,10 @@
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 </head>
-<body class="bg-[#EEF3EC]">
+<body class="bg-[#EEF3EC] md:px-12">
     <header class="p-3 flex justify-start items-center gap-1.5">
     
-            <i class="fa-solid fa-seedling p-3 rounded-xl bg-[#337e59] text-white"></i>
+        <i class="fa-solid fa-seedling p-3 rounded-xl bg-[#337e59] text-white"></i>
             <div>
                 <h2 class="font-bold text-green-900 text-2xl ">FloraDesk</h2>
                 <h3 class="text-sm text-green-900 font-bold -mt-1 ">pépinière Digital</h3>
@@ -19,99 +19,266 @@
     </header>
 
     <section class="p-3">
-        <h1 class="text-2xl font-bold text-green-900">Tableau de bord</h1>
+        <h1 class="text-2xl font-bold text-green-900 md:text-3xl md:mb-2">Tableau de bord</h1>
         <div class="grid grid-cols-2 gap-1.5 md:grid-cols-4">
-            <div class="px-2 py-1 flex justify-start items-center gap-1.5 bg-white rounded-2xl">
-                <i class="fa-solid fa-table-cells-large text-xl text-green-800 bg-[#EEF3EC] p-3 rounded-md"></i>
-                <div>
-                    <p class="text-sm text-gray-600">reference</p>
-                    <p class="text-xl font-bold text-gray-600 -mt-1">6</p>
-                    <p class="text-sm text-gray-600">dans 6 categorie</p>
-                </div>
-            </div>
-
-            <div class="px-2 py-1 flex justify-start items-center gap-1.5 bg-white rounded-2xl">
-                <i class="fa-solid fa-cube text-xl text-[#2B6369] bg-[#DDEEEF] p-3 rounded-md"></i>
-                <div>
-                    <p class="text-sm text-gray-600">Unités en stock</p>
-                    <p class="text-xl font-bold text-gray-600 -mt-1">93</p>
-                    <p class="text-sm text-gray-600">toutes références</p>
-                </div>
-            </div>
-
-            <div class="px-2 py-1 flex justify-start items-center gap-1.5 bg-white rounded-2xl">
-                <i class="fa-solid fa-sack-dollar text-xl text-[#55610F] bg-[#EEF1D8] p-3 rounded-md"></i>
-                <div>
-                    <p class="text-[11px] text-gray-600">Valeur de l’inventaire</p>
-                    <p class="text-xl font-bold text-gray-600 -mt-1">7 691 DH</p>
-                    <p class="text-[12px] text-gray-600">≈ 83 DH par unité</p>
-                </div>
-            </div>
-
-            <div class="px-2 py-1 flex justify-start items-center gap-1.5 bg-white rounded-2xl">
-                <i class="fa-solid fa-triangle-exclamation text-xl text-[#9A4010] bg-[#F8E0CC] p-3 rounded-md"></i>
+            <div class="px-2 py-1 flex justify-start items-center gap-1.5 bg-white rounded-2xl md:gap-4">
+                <i class="fa-solid fa-table-cells-large text-xl text-green-800 bg-[#EEF3EC] p-3 rounded-md lg:text-3xl"></i>
                 <div >
-                    <p class="text-[12px] text-[#9A4010]">Stock critique (≤ 5)</p>
-                    <p class="text-xl font-bold text-[#9A4010] -mt-1">2 plantes</p>
-                    <p class="text-sm text-gray-600 ">Basilic, Menthe</p>
+                    <p class="text-[11px] text-gray-600 font-medium  lg:text-[14px]">reference</p>
+                    <p class="text-xl font-bold text-gray-600 -mt-1 lg:text-3xl">6</p>
+                    <p class="text-[10px] text-gray-600 lg:text-[15px]">dans 6 categorie</p>
+                </div>
+            </div>
+
+            <div class="px-2 py-1 flex justify-start items-center gap-1.5 bg-white rounded-2xl md:gap-4">
+                <i class="fa-solid fa-cube text-xl text-[#2B6369] bg-[#DDEEEF] p-3 rounded-md lg:text-3xl"></i>
+                <div>
+                    <p class="text-[11px] font-medium text-gray-600 lg:text-xl lg:text-[14px]">Unités en stock</p>
+                    <p class="text-xl font-bold text-gray-600 -mt-1 lg:text-3xl">93</p>
+                    <p class="text-[10px] text-gray-600 lg:text-[15px]">toutes références</p>
+                </div>
+            </div>
+
+            <div class="px-2 py-1 flex justify-start items-center gap-1.5 bg-white rounded-2xl md:gap-4">
+                <i class="fa-solid fa-sack-dollar text-xl text-[#55610F] bg-[#EEF1D8] p-3 rounded-md lg:text-3xl"></i>
+                <div>
+                    <p class="text-[8px] font-medium text-gray-600 lg:text-[14px]">Valeur de l’inventaire</p>
+                    <p class="text-xl font-bold text-gray-600 -mt-1 lg:text-3xl">7691DH</p>
+                    <p class="text-[10px] text-gray-600 lg:text-[15px]">≈83 DH par unité</p>
+                </div>
+            </div>
+            
+            <div class="px-2 py-1 flex justify-start items-center gap-1.5 bg-white rounded-2xl md:gap-4">
+                <i class="fa-solid fa-triangle-exclamation text-xl text-[#9A4010] bg-[#F8E0CC] p-3 rounded-md lg:text-3xl"></i>
+                <div >
+                    <p class="text-[9px] font-medium text-[#9A4010] lg:text-xl lg:text-[14px]">Stock critique (≤ 5)</p>
+                    <p class="text-[18px] font-bold text-[#9A4010] -mt-1 lg:text-3xl">2 plantes</p>
+                    <p class="text-[10px] text-gray-600 lg:text-[15px]">Basilic, Menthe</p>
                 </div>
             </div>
         </div>
     </section>
-
-    <section class="m-3 bg-[#1F5A5B] p-2 text-white rounded-xl">
-        <h2 class="text-xl w-fit">Météo de la pépinière</h2>
-        <div class="p-1 flex justify-between">
-            <input type="text" id="lookupW" class="bg-white rounded-md w-fit text-black" placeholder="  rechercher une ville...">
-            <button class="text-sm w-fit text-black px-2 py-1 rounded-md bg-[#F0D9A8]">voir la meteo</button>
+    
+    <section class="m-3 bg-[#1F5A5B] p-2 text-white rounded-xl lg:p-3">
+        <div class="justify-between items-center md:flex">
+            <h2 class="text-xl w-fit lg:text-[26px]">Météo de la pépinière</h2>
+            <div class="p-1 flex justify-between  md:w-[60%]">
+                <input type="text" id="lookupW" class="bg-white text-sm rounded-md w-fit text-black md:w-[67%] lg:w-[70%] xl:w-[75%] mr-1.5 lg:py-1 lg:text-md" placeholder="  rechercher une ville...">
+                <button class="text-sm font-medium w-fit text-black px-3 py-1 rounded-md bg-[#F0D9A8] lg:py-2 lg:px-8 lg:text-[15px] ">voir la meteo</button>
+            </div>
         </div>
-        <article class="m-2 flex justify-between">
+        <article class="m-2 grid grid-cols-3 gap-2 lg:grid-cols-[max-content_max-content_max-content_1fr] ">
             <div>
-                <h2 class="text-4xl font-medium">22 °C</h2>
-                <p class="text-[10px]">casablanca . maintenant</p>
+                <h2 class="text-3xl font-medium md:text-5xl">22 °C</h2>
+                <p class="text-[9px] md:text-lg">casablanca . maintenant</p>
             </div>
-
-            <div class="bg-[rgba(255,255,255,.1)] px-3 rounded-md pt-1.5">
-                <p class="text-[10px] text-gray-300">vent</p>
-                <h3 class="text-2xl -mt-1">14 km/h</h3>
+            
+            <div class="bg-[rgba(255,255,255,.1)] px-3 rounded-md pt-1.5 flex flex-col items-start justify-around">
+                <p class="text-[10px] text-gray-300 md:text-xl">vent</p>
+                <h3 class="text-[14px] -mt-1 md:text-3xl">14 km/h</h3>
             </div>
-
-            <div class="bg-[rgba(255,255,255,.1)] px-3 rounded-md pt-1.5">
-                <p class="text-[10px]  text-gray-300">Précipitations</p>
-                <h3 class="text-2xl -mt-1">0 mm</h3>
+            
+            <div class="bg-[rgba(255,255,255,.1)] px-3 rounded-md pt-1.5 flex flex-col justify-around">
+                <p class="text-[10px]  text-gray-300 md:text-xl">Précipitations</p>
+                <h3 class="text-[14px] -mt-1 md:text-3xl">0 mm</h3>
             </div>
+            <p class="px-1 col-span-3 lg:col-span-1 bg-[#F0D9A8] text-black text-[13px] font-semibold rounded-md py-1 md:text-[16px] flex items-center">conseil </p>
         </article>
-        <p class="mx-2 px-1  bg-[#F0D9A8] text-black text-[13px] font-semibold rounded-md py-1">conseil</p>
     </section>
 
-    <article class="mx-3  bg-white p-2 rounded-xl flex justify-between border-dotted border-2 border-green-800">
+    <article class="mx-3  bg-white p-2 rounded-xl md:flex justify-between border-dotted border-2 border-green-800 ">
         <div>
-            <h3 class="text-[13px] font-bold">Nouvelle plante en stock ?</h3>
-            <p class="text-[9px]  text-gray-600">Un formulaire s’ouvre pour saisir sa fiche.</p>
+            <h3 class="text-[13px] font-bold md:text-xl">Nouvelle plante en stock ?</h3>
+            <p class="text-[9px]  text-gray-600 md:text-[15px]">Un formulaire s’ouvre pour saisir sa fiche.</p>
         </div>
-        <button class="text-[14px] bg-green-800 px-1 rounded-md text-white">+ Ajouter une plante</button>
+        <button id="ajouter" class="text-[14px] bg-green-800 px-1 rounded-md text-white w-full md:w-fit py-1 md:px-8">+ Ajouter une plante</button>
     </article>
 
     <section class="m-3">
         <h2 class="font-bold">Inventaire <span class=" text-gray-600 text-[10px] font-medium">· 6 plantes affichées</span></h2>
-        <input type="text">
-        <div>
-            <select id="categorie">
-                <option value="">afichier tous</option>
+        <input type="text" placeholder="  Rechercher par nom commun ou scientifique" class="bg-white text-sm py-1 border border-gray-300 w-full rounded-md mb-1">
+        <div class="grid grid-cols-2 gap-1 md:grid-cols-3">
+            <select id="categorie" class="bg-white col-span-2 md:col-span-1 rounded-md py-0.5 mb-1 border border-gray-300">
+                <option class="bg-[#EEF3EC]" value="">Trier : par categorie</option>
             </select>
-            <select id="az">
-                <option value="">afichier tous</option>
-                <option value="a">A-Z</option>
-                <option value="z"> Z-A</option>
+            <select id="az" class="bg-white rounded-md py-0.5 mb-1 border border-gray-300">
+                <option class="bg-[#EEF3EC]" value="">Trier : Nom (A–Z)</option>
+                <option class="bg-[#EEF3EC]" value="a">A-Z</option>
+                <option class="bg-[#EEF3EC]" value="z"> Z-A</option>
                 
             </select>
-            <select id="price">
-                <option value="">afichier tous</option>
-                <option value=">">prix croissant</option>
-                <option value="dec">prix decroissant</option>
+            <select id="price" class="bg-white rounded-md py-0.5 mb-1 border border-gray-300 ">
+                <option class="bg-[#EEF3EC]" value="">Trier : par prix</option>
+                <option class="bg-[#EEF3EC]" value=">">prix croissant</option>
+                <option class="bg-[#EEF3EC]" value="dec">prix decroissant</option>
             </select>
         </div>
     </section>
     
+    <section id="show" class="m-3 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-1.5">
+        <div class="bg-white rounded-2xl p-2">
+            <div class="bg-white p-2 flex justify-start gap-4 rounded-2xl md:block">
+                <img class="rounded-2xl h-20 w-20 md:w-full md:h-32" src="https://cdn.discordapp.com/attachments/1556261913564811307/1559141186411827211/Capture_decran_2026-10-12_094227.png?ex=6b0f4122&is=6b0defa2&hm=5b1f86861639930a77986c38734e6888a9fa8fad7e27e64f58904a1ce7b55507&">
+                <div class="mt-1">
+                    <div class="flex justify-start items-end pt-1 gap-3 ">
+                        <p class="px-2.5 h-fit bg-amber-900 rounded-xl text-[13px] md:py-0.5">plant</p>
+                    </div>
+                    <h2 class="text-xl font-medium md:text-2xl">flour</h2>
+                    <p class="text-[12px] text-gray-600 md:text-[15px]">intersting</p>
+                </div>
+            </div>
+            <div class="flex justify-start gap-6 p-2 md:block ">
+                <div class=" justify-between md:flex">
+                    <p class="text-[12px] text-gray-600 md:text-[15px]">Exposition</p>
+                    <p>plein soleil</p>
+                </div>
+    
+                <div  class=" justify-between md:flex ">
+                    <p class="text-[12px] text-gray-600 md:text-[15px]">quantité</p>
+                    <p>3 unites</p>
+                </div >
+    
+                <div  class=" justify-between md:flex"> 
+                    <p class="text-[12px] text-gray-600 md:text-[15px]">prix unitaire</p>
+                    <p>12 dhs</p>
+                </div>
+            </div>
+            <div class="flex justify-between p-2">
+                <button class="border border-green-700 px-8 py-1.5 rounded-xl font-medium text-green-800">modifier</button>
+                <button class="border border-red-600 px-8 py-1.5 rounded-xl font-medium text-red-800">suprimer</button>
+            </div>
+        </div>
+
+        <div class="bg-white rounded-2xl p-2">
+            <div class="bg-white p-2 flex justify-start gap-4 rounded-2xl md:block">
+                <img class="rounded-2xl h-20 w-20 md:w-full md:h-32" src="https://cdn.discordapp.com/attachments/1556261913564811307/1559141186411827211/Capture_decran_2026-10-12_094227.png?ex=6b0f4122&is=6b0defa2&hm=5b1f86861639930a77986c38734e6888a9fa8fad7e27e64f58904a1ce7b55507&">
+                <div class="mt-1">
+                    <div class="flex justify-start items-end pt-1 gap-3 ">
+                        <p class="px-2.5 h-fit bg-amber-900 rounded-xl text-[13px] md:py-0.5">plant</p>
+                    </div>
+                    <h2 class="text-xl font-medium md:text-2xl">flour</h2>
+                    <p class="text-[12px] text-gray-600 md:text-[15px]">intersting</p>
+                </div>
+            </div>
+            <div class="flex justify-start gap-6 p-2 md:block ">
+                <div class=" justify-between md:flex">
+                    <p class="text-[12px] text-gray-600 md:text-[15px]">Exposition</p>
+                    <p>plein soleil</p>
+                </div>
+    
+                <div  class=" justify-between md:flex ">
+                    <p class="text-[12px] text-gray-600 md:text-[15px]">quantité</p>
+                    <p>3 unites</p>
+                </div >
+    
+                <div  class=" justify-between md:flex"> 
+                    <p class="text-[12px] text-gray-600 md:text-[15px]">prix unitaire</p>
+                    <p>12 dhs</p>
+                </div>
+            </div>
+            <div class="flex justify-between p-2">
+                <button class="border border-green-700 px-8 py-1.5 rounded-xl font-medium text-green-800">modifier</button>
+                <button class="border border-red-600 px-8 py-1.5 rounded-xl font-medium text-red-800">suprimer</button>
+            </div>
+        </div>
+
+        <div class="bg-white rounded-2xl p-2">
+            <div class="bg-white p-2 flex justify-start gap-4 rounded-2xl md:block">
+                <img class="rounded-2xl h-20 w-20 md:w-full md:h-32" src="https://cdn.discordapp.com/attachments/1556261913564811307/1559141186411827211/Capture_decran_2026-10-12_094227.png?ex=6b0f4122&is=6b0defa2&hm=5b1f86861639930a77986c38734e6888a9fa8fad7e27e64f58904a1ce7b55507&">
+                <div class="mt-1">
+                    <div class="flex justify-start items-end pt-1 gap-3 ">
+                        <p class="px-2.5 h-fit bg-amber-900 rounded-xl text-[13px] md:py-0.5">plant</p>
+                    </div>
+                    <h2 class="text-xl font-medium md:text-2xl">flour</h2>
+                    <p class="text-[12px] text-gray-600 md:text-[15px]">intersting</p>
+                </div>
+            </div>
+            <div class="flex justify-start gap-6 p-2 md:block ">
+                <div class=" justify-between md:flex">
+                    <p class="text-[12px] text-gray-600 md:text-[15px]">Exposition</p>
+                    <p>plein soleil</p>
+                </div>
+    
+                <div  class=" justify-between md:flex ">
+                    <p class="text-[12px] text-gray-600 md:text-[15px]">quantité</p>
+                    <p>3 unites</p>
+                </div >
+    
+                <div  class=" justify-between md:flex"> 
+                    <p class="text-[12px] text-gray-600 md:text-[15px]">prix unitaire</p>
+                    <p>12 dhs</p>
+                </div>
+            </div>
+            <div class="flex justify-between p-2">
+                <button class="border border-green-700 px-8 py-1.5 rounded-xl font-medium text-green-800">modifier</button>
+                <button class="border border-red-600 px-8 py-1.5 rounded-xl font-medium text-red-800">suprimer</button>
+            </div>
+        </div>
+    </section>
+    
+    <dialog id="dialog" class="h-[75%]  rounded-3xl w-[90%] m-auto backdrop:bg-black/50 backdrop:backdrop-blur-sm">
+        
+        <div class="text-white p-3 md:p-6 flex justify-between items-center bg-green-800">
+            <div>
+                <h2 class="text-[14px] font-bold">Ajouter une plante</h2>
+                <p class="text-[10px]">Les champs marqués * sont obligatoires.</p>
+            </div>
+            <button class="rounded-[50%] text-xl flex justify-center items-center text-center  h-8  w-8 md:h-10 md:w-10 bg-green-600"> <p class="-mt-1.5">x</p></button>
+        </div>
+
+        <div class="grid grid-cols-1 gap-2 md:grid-cols-2 p-3">
+            <div class="flex flex-col justify-between">
+                <label >Nom commun *</label>
+                <input type="text" class="border border-gray-300 rounded-md">
+            </div>
+
+            <div class="flex flex-col justify-between">
+                <label >Nom scientifique</label>
+                <input type="text" class="border border-gray-300 rounded-md">
+            </div>
+
+            <div class="flex flex-col justify-between"> 
+                <label >Catégorie *</label>
+                <select type="text" class="border border-gray-300 rounded-md"> 
+                    <option value="Aromatique">Aromatique</option>
+                </select>
+            </div>
+
+
+            <div class="flex flex-col justify-between">
+                <label>Exposition *</label>
+                <select type="text" class="border border-gray-300 rounded-md"> 
+                    <option value="">soleil</option>
+                </select>
+            </div>
+
+
+            <div class="flex flex-col justify-between">
+                <label >Quantité *</label>
+                <input type="number" class="border border-gray-300 rounded-md">
+            </div>
+
+            <div class="flex flex-col justify-between">
+                <label >Prix unitaire (DH) *</label>
+                <input type="text" class="border border-gray-300 rounded-md">
+            </div>
+
+            <div class="flex flex-col justify-between col-span-2">
+                <label >URL de l’image (optionnel)</label>
+                <input placeholder="https://..." type="url" class="border border-gray-300 rounded-md">
+            </div>
+
+
+        </div>
+
+        <div class="p-3 flex md:justify-end gap-1">
+            <button class="border border-gray-300  text-[13px] py-1 font-bold rounded-lg px-5">annuler</button>
+            <button class="bg-green-700 text-[13px] py-1 text-white font-bold rounded-lg px-5">Enregistrer la plante</button>
+        </div>
+
+        
+    </dialog>
+    
+    <script src="main.js"></script>
 </body>
 </html>
