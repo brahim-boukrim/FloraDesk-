@@ -27,6 +27,10 @@ const errPri=document.querySelector("#errPri")
 const errURL=document.querySelector("#errURL")
 const defExp=document.querySelector("#defExp")
 const defCat=document.querySelector("#defCat")
+const alarm=document.querySelector("#suprimer")
+const cancelSuprimer=document.querySelector("#cancelSuprimer")
+const closeSuprimer=document.querySelector("#closeSuprimer")
+const confirmSuprimer=document.querySelector("#confirmSuprimer")
 
 
 
@@ -34,6 +38,16 @@ const defCat=document.querySelector("#defCat")
 
 
 
+
+cancelSuprimer.addEventListener("click",()=>{
+    alarm.close()
+})
+closeSuprimer.addEventListener("click",()=>{
+    alarm.close()
+})
+confirmSuprimer.addEventListener("click",()=>{
+    alarm.close()
+})
 
 add.addEventListener("click",()=>{
     dialog.showModal()
@@ -197,6 +211,9 @@ function afichier(tab){
             submit.textContent="Modifier"
             submit.removeEventListener("click",ajouter)
             submit.addEventListener("click",()=>{
+                if (regex()) {
+                    return
+                }
                 tab[i].name = nom.value;
                 tab[i].scientificName = scientifique.value;
                 tab[i].category = categor.value;
@@ -210,10 +227,16 @@ function afichier(tab){
 
             })
         })
+        del.addEventListener("click",()=>{
+            alarm.showModal()
+            confirmSuprimer.addEventListener("click",()=>{
+                card.hidden=true
+            })
+        })
     }
 }
 
-function ajouter() {
+function regex() {
     errNom.classList.add("invisible")
     errNomSci.classList.add("invisible")
     errCat.classList.add("invisible")
@@ -256,17 +279,16 @@ function ajouter() {
     }
     
     if(valid){
+        return true
+    }
+    return false
+}
+
+function ajouter() {
+
+    if(regex()){
         return
     }
-    
-
-
-
-
-
-
-
-
 
     const card = document.createElement("div")
     card.className = "bg-white rounded-2xl p-2 card"
