@@ -55,9 +55,13 @@ add.addEventListener("click",()=>{
 })
 close1.addEventListener("click",()=>{
     dialog.close()
+    submit.addEventListener("click",ajouter)
+
 })
 close2.addEventListener("click",()=>{
     dialog.close()
+    submit.addEventListener("click",ajouter)
+
 })
 
 
@@ -180,6 +184,32 @@ function afichier(tab){
 
         card.append(top, details, actions)
         show.append(card)
+        edit.addEventListener("click",(e)=>{
+            e.preventDefault()
+            nom.value = tab[i].name;
+            scientifique.value = tab[i].scientificName;
+            categor.value = tab[i].category;
+            exposition.value = tab[i].exposition;
+            quantite.value = tab[i].quantity;
+            prix.value = tab[i].price;
+            lien.value=tab[i].image
+            dialog.showModal()
+            submit.textContent="Modifier"
+            submit.removeEventListener("click",ajouter)
+            submit.addEventListener("click",()=>{
+                tab[i].name = nom.value;
+                tab[i].scientificName = scientifique.value;
+                tab[i].category = categor.value;
+                tab[i].exposition = exposition.value;
+                tab[i].quantity = Number(quantite.value);
+                tab[i].price = Number(prix.value);
+                tab[i].image = lien.value;
+                afichier(tab)
+                submit.addEventListener("click",ajouter)
+                submit.textContent="Enregistrer la plante"
+
+            })
+        })
     }
 }
 
@@ -239,7 +269,7 @@ function ajouter() {
 
 
     const card = document.createElement("div")
-    card.className = "bg-white rounded-2xl p-2"
+    card.className = "bg-white rounded-2xl p-2 card"
 
     const top = document.createElement("div")
     top.className = "bg-white p-2 flex justify-start gap-4 rounded-2xl md:block"
