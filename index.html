@@ -62,25 +62,27 @@
     <section class="m-3 bg-[#1F5A5B] p-2 text-white rounded-xl lg:p-3">
         <div class="justify-between items-center md:flex">
             <h2 class="text-xl w-fit lg:text-[26px]">Météo de la pépinière</h2>
-            <div class="p-1 flex justify-between  md:w-[60%]">
-                <input type="text" id="lookupW" class="bg-white text-sm rounded-md w-fit text-black md:w-[67%] lg:w-[70%] xl:w-[75%] mr-1.5 lg:py-1 lg:text-md" placeholder="  rechercher une ville...">
+            <div class="p-1 flex justify-between md:w-[60%]">
+                <input type="text" id="lookupW" list="options" class="bg-white text-sm rounded-md w-fit text-black md:w-[67%] lg:w-[70%] xl:w-[75%] mr-1.5 lg:py-1 lg:text-md" placeholder="  rechercher une ville...">
+                <datalist id="options"></datalist>
+                </datalist>
                 <button class="text-sm font-medium w-fit text-black px-3 py-1 rounded-md bg-[#F0D9A8] lg:py-2 lg:px-8 lg:text-[15px] ">voir la meteo</button>
             </div>
         </div>
         <article class="m-2 grid grid-cols-3 gap-2 lg:grid-cols-[max-content_max-content_max-content_1fr] ">
             <div>
-                <h2 class="text-3xl font-medium md:text-5xl">22 °C</h2>
-                <p class="text-[9px] md:text-lg">casablanca . maintenant</p>
+                <h2 class="text-3xl font-medium md:text-5xl"><span id="temp">22</span> °C</h2>
+                <p class="text-[9px] md:text-lg"><span id="city">casablanca</span> . maintenant</p>
             </div>
             
             <div class="bg-[rgba(255,255,255,.1)] px-3 rounded-md pt-1.5 flex flex-col items-start justify-around">
                 <p class="text-[10px] text-gray-300 md:text-xl">vent</p>
-                <h3 class="text-[14px] -mt-1 md:text-3xl">14 km/h</h3>
+                <h3 class="text-[14px] -mt-1 md:text-3xl"><span id="wind">14</span> km/h</h3>
             </div>
             
             <div class="bg-[rgba(255,255,255,.1)] px-3 rounded-md pt-1.5 flex flex-col justify-around">
                 <p class="text-[10px]  text-gray-300 md:text-xl">Précipitations</p>
-                <h3 class="text-[14px] -mt-1 md:text-3xl">0 mm</h3>
+                <h3 class="text-[14px] -mt-1 md:text-3xl"><span id="rain">0</span> mm</h3>
             </div>
             <p class="px-1 col-span-3 lg:col-span-1 bg-[#F0D9A8] text-black text-[13px] font-semibold rounded-md py-1 md:text-[16px] flex items-center">conseil </p>
         </article>

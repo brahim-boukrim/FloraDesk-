@@ -31,6 +31,13 @@ const alarm=document.querySelector("#suprimer")
 const cancelSuprimer=document.querySelector("#cancelSuprimer")
 const closeSuprimer=document.querySelector("#closeSuprimer")
 const confirmSuprimer=document.querySelector("#confirmSuprimer")
+const lookupW=document.querySelector("#lookupW")
+const options=document.querySelector("#options")
+const rain=document.querySelector("#rain")
+const wind=document.querySelector("#wind")
+const city=document.querySelector("#city")
+const temp=document.querySelector("#temp")
+
 
 
 
@@ -329,7 +336,7 @@ function createId(tab) {
     return id
 }
 
-
+options.className="bg-[#F0D9A8] w-["
 function ajouter(plants) {
 
     if(regex()){
@@ -366,8 +373,16 @@ function dashbord(plants) {
     txtCrit.textContent=copy.filter((elm)=>elm.quantity<=5).map(elm=>elm.name).join(",")
 }
 
-
-
+async function geocoding(mot) {
+    const res=await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${mot}&count=4&language=en&format=json`)
+    const data=await res.json()
+    return data
+}
+async function meteo(lon,lat) {
+    const res=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&hourly=temperature_2m,wind_speed_10m,rain`)
+    const data=await res.json()
+    return data
+}
 
 async function init() {
     const plants=[...library,...(await loadData()).plants]  
@@ -380,6 +395,37 @@ async function init() {
     })
     dashbord(plants)
     
+    lookupW.addEventListener("input", async () => {
+        const selected = Array.from(options.options).find(
+            option => option.value === lookupW.value
+        )
+        
+        if (selected) {
+            city.textContent = selected.dataset.city
+            const info = await meteo(selected.dataset.lon, selected.dataset.lat)
+            temp.textContent=info.hourly.temperature_2m[0]
+            rain.textContent=info.hourly.rain[0]
+            wind.textContent=info.hourly.wind_speed_10m[0]
+            console.log(info)
+            return
+        }
+
+        const mot = lookupW.value.split(",")[0].trim()
+        if (mot.length < 2){
+             return}
+
+        const tmp = (await geocoding(mot)).results
+        options.innerHTML = ""
+        tmp.forEach(element => {
+            const option = document.createElement("option")
+            option.value = element.name + " , " + element.country
+            option.dataset.city = element.name
+            option.dataset.country = element.country
+            option.dataset.lon = element.longitude
+            option.dataset.lat = element.latitude
+            options.appendChild(option)
+        })
+    })
     
 
 }
