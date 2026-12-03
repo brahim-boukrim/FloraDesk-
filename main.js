@@ -34,8 +34,13 @@ const confirmSuprimer=document.querySelector("#confirmSuprimer")
 
 
 
+const library=JSON.parse(localStorage.getItem("stock"))||[]
+const deleted=JSON.parse(localStorage.getItem("deleted"))||[]
+const modified=JSON.parse(localStorage.getItem("modified"))||[]
 
-
+let on=false
+let currentMod=""
+let currentSup=""
 
 
 
@@ -69,13 +74,15 @@ add.addEventListener("click",()=>{
 })
 close1.addEventListener("click",()=>{
     dialog.close()
-    submit.addEventListener("click",ajouter)
-
+    currentMod=""
+    on=false
+    submit.textContent="Enregistrer la plante"
 })
 close2.addEventListener("click",()=>{
     dialog.close()
-    submit.addEventListener("click",ajouter)
-
+    currentMod=""
+    on=false
+    submit.textContent="Enregistrer la plante"
 })
 
 
@@ -94,10 +101,15 @@ async function loadData() {
     }
 }
 
-function afichier(tab){
+function afichier(tab,original=[]){
     show.innerHTML=""
-    
     for(let i=0;i<tab.length;i++){
+        if(deleted.some(elm =>elm==tab[i].id)){
+            continue
+        }
+        if(modified.map(elm=>elm.id).includes(tab[i].id)){
+            tab[i]=modified[modified.findIndex(elm=>elm.id==tab[i].id)]
+        }
         const card = document.createElement("div")
         card.className = "bg-white rounded-2xl p-2"
 
@@ -200,39 +212,64 @@ function afichier(tab){
         show.append(card)
         edit.addEventListener("click",(e)=>{
             e.preventDefault()
-            nom.value = tab[i].name;
-            scientifique.value = tab[i].scientificName;
+            currentMod=tab[i]
+            on=true
+            nom.value = tab[i].name
+            scientifique.value = tab[i].scientificName
             categor.value = tab[i].category;
-            exposition.value = tab[i].exposition;
-            quantite.value = tab[i].quantity;
-            prix.value = tab[i].price;
+            exposition.value = tab[i].exposition
+            quantite.value = tab[i].quantity
+            prix.value = tab[i].price
             lien.value=tab[i].image
             dialog.showModal()
             submit.textContent="Modifier"
-            submit.removeEventListener("click",ajouter)
             submit.addEventListener("click",()=>{
-                if (regex()) {
+                if (currentMod==""||regex()) {
                     return
                 }
-                tab[i].name = nom.value;
-                tab[i].scientificName = scientifique.value;
-                tab[i].category = categor.value;
-                tab[i].exposition = exposition.value;
-                tab[i].quantity = Number(quantite.value);
-                tab[i].price = Number(prix.value);
-                tab[i].image = lien.value;
-                afichier(tab)
-                submit.addEventListener("click",ajouter)
+                on=false
+                currentMod.name = nom.value
+                currentMod.scientificName = scientifique.value
+                currentMod.category = categor.value
+                currentMod.exposition = exposition.value
+                currentMod.quantity = Number(quantite.value)
+                currentMod.price = Number(prix.value)
+                currentMod.image = lien.value
+                if(modified.map(elm=>elm.id).includes(currentMod.id)){
+                    modified[modified.findIndex(elm=>elm.id==currentMod.id)]=currentMod
+                }
+                else{
+                    modified.push(currentMod)
+                }
+                localStorage.setItem("modified",JSON.stringify(modified))
+                currentMod=""
                 submit.textContent="Enregistrer la plante"
+                on=false
+                dialog.close()
+                if(original.length){
+                        dashbord(original)
+                        afichier(tab,original)
+                    }
 
             })
         })
         del.addEventListener("click",()=>{
+            currentSup=tab[i]
             alarm.showModal()
             confirmSuprimer.addEventListener("click",()=>{
-                card.hidden=true
+                    if(tab[i]!=currentSup){
+                        return
+                    }
+                    currentSup=""
+                    deleted.push(tab[i].id)
+                    localStorage.setItem("deleted",JSON.stringify(deleted))
+                    if(original.length){
+                        dashbord(original)
+                        afichier(tab,original)
+                    }
             })
         })
+        
     }
 }
 
@@ -247,11 +284,11 @@ function regex() {
 
     let valid=false
 
-    if(!/^[a-zA-Z]{2,}(\s[a-zA-Z]{2,}){0,}$/.test(nom.value.trim())){
+    if(!/^[a-zA-ZàâäçéèêëîïôöùûüÿœæÀÂÄÇÉÈÊËÎÏÔÖÙÛÜŸŒÆ]{2,}(\s[a-zA-ZàâäçéèêëîïôöùûüÿœæÀÂÄÇÉÈÊËÎÏÔÖÙÛÜŸŒÆ]{2,}){0,}$/.test(nom.value.trim())){
         errNom.classList.remove("invisible")
         valid=true
     }
-    if( !/^[a-zA-Z]{2,}(\s[a-zA-Z]{2,}){0,}$/.test(scientifique.value.trim())){
+    if( !/^[a-zA-ZàâäçéèêëîïôöùûüÿœæÀÂÄÇÉÈÊËÎÏÔÖÙÛÜŸŒÆ]{2,}(\s[a-zA-ZàâäçéèêëîïôöùûüÿœæÀÂÄÇÉÈÊËÎÏÔÖÙÛÜŸŒÆ]{2,}){0,}$/.test(scientifique.value.trim())){
         errNomSci.classList.remove("invisible")
         valid=true
     }
@@ -284,114 +321,63 @@ function regex() {
     return false
 }
 
-function ajouter() {
+function createId(tab) {
+    let id=1;
+    while (tab.some(elm => parseInt(elm.id.split("-")[1]) == id)) {
+        id++
+    }
+    return id
+}
+
+
+function ajouter(plants) {
 
     if(regex()){
         return
     }
-
-    const card = document.createElement("div")
-    card.className = "bg-white rounded-2xl p-2 card"
-
-    const top = document.createElement("div")
-    top.className = "bg-white p-2 flex justify-start gap-4 rounded-2xl md:block"
-
-    const img = document.createElement("img")
-    img.className = "rounded-2xl h-20 w-20 md:w-full md:h-32"
-    img.src = lien.value
-    img.alt = nom.value
-
-    const info = document.createElement("div")
-    info.className = "mt-1"
-
-    const badgeRow = document.createElement("div")
-    badgeRow.className = "flex justify-start items-end pt-1 gap-3"
-
-    const badge = document.createElement("p")
-    badge.className = "px-2.5 h-fit bg-amber-900 rounded-xl text-[13px] md:py-0.5"
-    badge.textContent = categorie.value
-
-    const title = document.createElement("h2")
-    title.className = "text-xl font-medium md:text-2xl"
-    title.textContent = nom.value
-
-    const description = document.createElement("p")
-    description.className = "text-[12px] text-gray-600 md:text-[15px]"
-    description.textContent = scientifique.value
-
-    const details = document.createElement("div")
-    details.className = "flex justify-start gap-6 p-2 md:block"
-
-    const row1 = document.createElement("div")
-    row1.className = "justify-between md:flex"
-    const label1 = document.createElement("p")
-    label1.className = "text-[12px] text-gray-600 md:text-[15px]"
-    label1.textContent = "Exposition"
-    const value1 = document.createElement("p")
-    value1.textContent = exposition.value
-
-    const row2 = document.createElement("div")
-    row2.className = "justify-between md:flex"
-    const label2 = document.createElement("p")
-    label2.className = "text-[12px] text-gray-600 md:text-[15px]"
-    label2.textContent = "quantité"
-    const value2 = document.createElement("p")
-    value2.textContent = quantite.value + " unites"
-
-    const row3 = document.createElement("div")
-    row3.className = "justify-between md:flex"
-    const label3 = document.createElement("p")
-    label3.className = "text-[12px] text-gray-600 md:text-[15px]"
-    label3.textContent = "prix unitaire"
-    const value3 = document.createElement("p")
-    value3.textContent = prix.value + " dhs"
-
-    const actions = document.createElement("div")
-    actions.className = "flex justify-between p-2"
-
-    const edit = document.createElement("button")
-    edit.className = "border border-green-700 px-8 py-1.5 rounded-xl font-medium text-green-800"
-    edit.textContent = "modifier"
-
-    const del = document.createElement("button")
-    del.className = "border border-red-600 px-8 py-1.5 rounded-xl font-medium text-red-800"
-    del.textContent = "suprimer"
-
-    badgeRow.append(badge)
-    info.append(badgeRow, title, description)
-    top.append(img, info)
-
-    row1.append(label1, value1)
-    row2.append(label2, value2)
-    row3.append(label3, value3)
-    details.append(row1, row2, row3)
-
-    actions.append(edit, del)
-
-    card.append(top, details, actions)
-    show.prepend(card)
-
+    
+    let obj={}
+    obj.id="plt-"+createId(plants)
+    obj.name = nom.value.split(" ").map(elm=>elm.trim()).join(" ")
+    obj.scientificName = scientifique.value.split(" ").map(elm=>elm.trim()).join(" ")
+    obj.category = categor.value
+    obj.exposition = exposition.value
+    obj.quantity = parseInt(quantite.value)
+    obj.price = parseFloat(prix.value)
+    obj.image = lien.value.trim()
+    library.unshift(obj)
+    plants.unshift(obj)
+    localStorage.setItem("stock",JSON.stringify(library))
     dashbord(plants)
     dialog.close()
 }
 
 function dashbord(plants) {
-    ref.textContent = plants.filter((elm)=>elm.quantity>0).length
+    const copy=[...plants].filter((elm)=>!deleted.includes(elm.id))
+    ref.textContent = copy.filter((elm)=>elm.quantity>0).length
     txtRef.textContent=ref.textContent
 
-    stock.textContent=plants.reduce((tot,elm)=>tot+elm.quantity,0)
+    stock.textContent=copy.reduce((tot,elm)=>tot+elm.quantity,0)
     
-    revenue.textContent=plants.reduce((tot,elm)=>tot+elm.price*elm.quantity,0)
+    revenue.textContent=copy.reduce((tot,elm)=>tot+elm.price*elm.quantity,0)
     moyen.textContent=parseInt(revenue.textContent/stock.textContent)
 
-    crit.textContent=plants.filter((elm)=>elm.quantity<=5).length
-    txtCrit.textContent=plants.filter((elm)=>elm.quantity<=5).map(elm=>elm.name).join(",")
+    crit.textContent=copy.filter((elm)=>elm.quantity<=5).length
+    txtCrit.textContent=copy.filter((elm)=>elm.quantity<=5).map(elm=>elm.name).join(",")
 }
 
+
+
+
 async function init() {
-    const plants=(await loadData()).plants    
-    afichier(plants)
-    submit.addEventListener("click",ajouter)
+    const plants=[...library,...(await loadData()).plants]  
+    afichier(plants,plants)
+    submit.addEventListener("click",()=>{
+        if(!on){
+            ajouter(plants)
+            afichier(plants)
+        }
+    })
     dashbord(plants)
     
     
