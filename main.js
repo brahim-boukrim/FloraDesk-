@@ -37,6 +37,7 @@ const rain=document.querySelector("#rain")
 const wind=document.querySelector("#wind")
 const city=document.querySelector("#city")
 const temp=document.querySelector("#temp")
+const tip=document.querySelector("#tip")
 
 
 
@@ -132,10 +133,10 @@ function afichier(tab,original=[]){
         info.className = "mt-1"
 
         const badgeRow = document.createElement("div")
-        badgeRow.className = "flex justify-start items-end pt-1 gap-3"
+        badgeRow.className = "flex justify-start items-end pt-1 gap-1"
 
         const badge = document.createElement("p")
-        badge.className = "px-2.5 h-fit rounded-xl text-[13px] md:py-0.5"
+        badge.className = "px-1.5 h-fit rounded-xl text-[13px] md:py-0.5"
         if ( tab[i].category == "Plante d'intérieur") {
             badge.classList.add("bg-[#E1EEE4]", "text-[#2F6A47]")
         }
@@ -181,7 +182,7 @@ function afichier(tab,original=[]){
         value2.textContent = tab[i].quantity + " unites"
         if(tab[i].quantity<=5){
             const notice = document.createElement("p")
-            notice.className = "px-2.5 h-fit rounded-xl bg-[#FBEBDD] text-[#9A4010] text-[13px] md:py-0.5"
+            notice.className = "px-1 h-fit rounded-xl bg-[#FBEBDD] text-[#9A4010] text-[12px] md:py-0.5"
             notice.textContent="Stock critique"
             badgeRow.append(badge,notice)
             card.classList.add("border-2","border-[#CC6B2C]")
@@ -383,7 +384,36 @@ async function meteo(lon,lat) {
     const data=await res.json()
     return data
 }
-
+function getTip(temp, wind, rain) {
+    if (rain >= 10) {
+        return "Forte pluie : arrêtez l’arrosage extérieur et vérifiez le drainage des pots."
+    }
+    if (wind >= 50) {
+        return "Vent fort : mettez les plantes fragiles à l’abri."
+    }
+    if (rain >= 2) {
+        return "Risque de pluie : réduisez l’arrosage extérieur."
+    }
+    if (wind >= 30) {
+        return "Vent soutenu : fixez les tuteurs et protégez les jeunes plants."
+    }
+    if (rain > 0) {
+        return "Pluie légère : réduisez un peu l’arrosage extérieur."
+    }
+    if (temp < 5) {
+        return "Risque de gel : protégez les plantes sensibles et rentrez les plantes d’intérieur."
+    }
+    if (temp < 15) {
+        return "Temps frais : réduisez l’arrosage et évitez d’arroser en fin de journée."
+    }
+    if (temp < 25) {
+        return "Temps doux : arrosage normal des cultures extérieures."
+    }
+    if (temp < 32) {
+        return "Temps chaud : arrosez tôt le matin ou en soirée."
+    }
+    return "Forte chaleur : surveillez l’hydratation et ombrez les jeunes plants."
+}
 async function init() {
     const plants=[...library,...(await loadData()).plants]  
     afichier(plants,plants)
@@ -406,7 +436,7 @@ async function init() {
             temp.textContent=info.hourly.temperature_2m[0]
             rain.textContent=info.hourly.rain[0]
             wind.textContent=info.hourly.wind_speed_10m[0]
-            console.log(info)
+            tip.textContent=getTip(info.hourly.temperature_2m[0],info.hourly.wind_speed_10m[0],info.hourly.rain[0])
             return
         }
 

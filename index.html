@@ -63,15 +63,14 @@
         <div class="justify-between items-center md:flex">
             <h2 class="text-xl w-fit lg:text-[26px]">Météo de la pépinière</h2>
             <div class="p-1 flex justify-between md:w-[60%]">
-                <input type="text" id="lookupW" list="options" class="bg-white text-sm rounded-md w-fit text-black md:w-[67%] lg:w-[70%] xl:w-[75%] mr-1.5 lg:py-1 lg:text-md" placeholder="  rechercher une ville...">
+                <input type="text" id="lookupW" list="options" class="bg-white text-sm rounded-md w-full text-black h-[37.5px] mr-1.5 lg:py-1 lg:text-md" placeholder="  rechercher une ville...">
                 <datalist id="options"></datalist>
                 </datalist>
-                <button class="text-sm font-medium w-fit text-black px-3 py-1 rounded-md bg-[#F0D9A8] lg:py-2 lg:px-8 lg:text-[15px] ">voir la meteo</button>
             </div>
         </div>
         <article class="m-2 grid grid-cols-3 gap-2 lg:grid-cols-[max-content_max-content_max-content_1fr] ">
             <div>
-                <h2 class="text-3xl font-medium md:text-5xl"><span id="temp">22</span> °C</h2>
+                <h2 class="text-[24px] font-medium md:text-5xl"><span id="temp">22</span> °C</h2>
                 <p class="text-[9px] md:text-lg"><span id="city">casablanca</span> . maintenant</p>
             </div>
             
@@ -84,7 +83,7 @@
                 <p class="text-[10px]  text-gray-300 md:text-xl">Précipitations</p>
                 <h3 class="text-[14px] -mt-1 md:text-3xl"><span id="rain">0</span> mm</h3>
             </div>
-            <p class="px-1 col-span-3 lg:col-span-1 bg-[#F0D9A8] text-black text-[13px] font-semibold rounded-md py-1 md:text-[16px] flex items-center">conseil </p>
+            <p id="tip" class="px-1 col-span-3 lg:col-span-1 bg-[#F0D9A8] text-black text-[15px] font-semibold rounded-md py-1 md:text-[19px] flex items-center">conseil </p>
         </article>
     </section>
 
@@ -98,18 +97,17 @@
 
     <section class="m-3">
         <h2 class="font-bold">Inventaire <span class=" text-gray-600 text-[10px] font-medium">· 6 plantes affichées</span></h2>
-        <input type="text" placeholder="  Rechercher par nom commun ou scientifique" class="bg-white text-sm py-1 border border-gray-300 w-full rounded-md mb-1">
-        <div class="grid grid-cols-2 gap-1 md:grid-cols-3">
+        <div class="grid grid-cols-1 gap-1 md:grid-cols-3">
+            <input type="text" placeholder="  Rechercher par nom commun ou scientifique" class="bg-white text-sm py-1 border border-gray-300 w-full rounded-md mb-1">
             <select id="categorie" class="bg-white col-span-2 md:col-span-1 rounded-md py-0.5 mb-1 border border-gray-300">
-                <option class="bg-[#EEF3EC]" value="">Trier : par categorie</option>
+                <option class="bg-[#EEF3EC]" value="">filtrer : par categorie</option>
             </select>
             <select id="az" class="bg-white rounded-md py-0.5 mb-1 border border-gray-300">
-                <option class="bg-[#EEF3EC]" value="">Trier : Nom (A–Z)</option>
+                <option class="bg-[#EEF3EC]" value="">Trier par :</option>
                 <option class="bg-[#EEF3EC]" value="a">A-Z</option>
                 <option class="bg-[#EEF3EC]" value="z"> Z-A</option>
                 <option class="bg-[#EEF3EC]" value=">">prix croissant</option>
                 <option class="bg-[#EEF3EC]" value="dec">prix decroissant</option>
-                
             </select>
         </div>
     </section>
@@ -218,7 +216,9 @@
     </div>
 
 </dialog>
-    
+    <footer class=" text-green-900 text-center text-[11px] p-3  md:text-[14px]">
+    © 2026 FloraDesk · Projet Front-End Vanilla JS
+</footer>
     <script src="main.js"></script>
 </body>
 </html>
