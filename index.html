@@ -83,7 +83,7 @@
                 <p class="text-[10px]  text-gray-300 md:text-xl">Précipitations</p>
                 <h3 class="text-[14px] -mt-1 md:text-3xl"><span id="rain">0</span> mm</h3>
             </div>
-            <p id="tip" class="px-1 col-span-3 lg:col-span-1 bg-[#F0D9A8] text-black text-[15px] font-semibold rounded-md py-1 md:text-[19px] flex items-center">conseil </p>
+            <p id="tip" class="px-1 col-span-3 lg:col-span-1 bg-[#F0D9A8] text-black text-[15px] font-semibold rounded-md py-1 md:text-[19px] flex items-center">Temps doux : arrosage normal des cultures extérieures. </p>
         </article>
     </section>
 
@@ -96,23 +96,34 @@
     </article>
 
     <section class="m-3">
-        <h2 class="font-bold">Inventaire <span class=" text-gray-600 text-[10px] font-medium">· 6 plantes affichées</span></h2>
+        <div class="flex justify-between mb-1">
+            <h2 class="font-bold">Inventaire <span class=" text-gray-600 text-[10px] font-medium">· <span id="counter">0</span> plantes affichées</span></h2>
+            <button id="refresh" class="text-[10px] md:text-[16px]  bg-white px-1.5 py-0.5  md:px-2.5 md:py-1 rounded-md">réinitialiser</button>
+        </div>
         <div class="grid grid-cols-1 gap-1 md:grid-cols-3">
-            <input type="text" placeholder="  Rechercher par nom commun ou scientifique" class="bg-white text-sm py-1 border border-gray-300 w-full rounded-md mb-1">
+            <input id="recherche" type="text" placeholder="  Rechercher par nom commun ou scientifique" class="bg-white text-sm py-1 border border-gray-300 w-full rounded-md mb-1">
             <select id="categorie" class="bg-white col-span-2 md:col-span-1 rounded-md py-0.5 mb-1 border border-gray-300">
                 <option class="bg-[#EEF3EC]" value="">filtrer : par categorie</option>
+                <option value="Aromatique">Aromatique</option>
+                <option value="Plante d'intérieur">Plante d'intérieur</option>
+                <option value="Arbre fruitier">Arbre fruitier</option>
+                <option value="Succulente">Succulente</option>
+                <option value="Plante ornementale">Plante ornementale</option>
             </select>
-            <select id="az" class="bg-white rounded-md py-0.5 mb-1 border border-gray-300">
+            <select id="tri" class="bg-white rounded-md py-0.5 mb-1 border border-gray-300">
                 <option class="bg-[#EEF3EC]" value="">Trier par :</option>
                 <option class="bg-[#EEF3EC]" value="a">A-Z</option>
                 <option class="bg-[#EEF3EC]" value="z"> Z-A</option>
                 <option class="bg-[#EEF3EC]" value=">">prix croissant</option>
                 <option class="bg-[#EEF3EC]" value="dec">prix decroissant</option>
+                <option class="bg-[#EEF3EC]" value="quan>">quantité croissant</option>
+                <option class="bg-[#EEF3EC]" value="quanDec">quantité decroissant</option>
             </select>
         </div>
     </section>
     
     <section id="show" class="m-3 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-1.5">
+        
         
     </section>
     
@@ -215,6 +226,9 @@
         <button id="confirmSuprimer" type="button" class="flex-1 md:flex-none bg-[#A8372F] text-[13px] py-1.5 text-white font-bold rounded-lg px-5">Supprimer</button>
     </div>
 
+</dialog>
+<dialog id="loading" class="w-full top-0 h-full max-w-full max-h-full bg-black backdrop-blur-sm backdrop:bg-black/50 open:flex justify-center items-center">
+    <img src="https://www.shutterstock.com/shutterstock/videos/1046166091/thumb/1.jpg?ip=x480" class="rounded-full h-24 w-40 animate-spin">
 </dialog>
     <footer class=" text-green-900 text-center text-[11px] p-3  md:text-[14px]">
     © 2026 FloraDesk · Projet Front-End Vanilla JS

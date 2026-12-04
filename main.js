@@ -38,8 +38,12 @@ const wind=document.querySelector("#wind")
 const city=document.querySelector("#city")
 const temp=document.querySelector("#temp")
 const tip=document.querySelector("#tip")
-
-
+const categorie=document.querySelector("#categorie")
+const triValue=document.querySelector("#tri")
+const rechercheValue=document.querySelector("#recherche")
+const counter=document.querySelector("#counter")
+const loading=document.querySelector("#loading")
+const refresh=document.querySelector("#refresh")
 
 
 const library=JSON.parse(localStorage.getItem("stock"))||[]
@@ -49,8 +53,18 @@ const modified=JSON.parse(localStorage.getItem("modified"))||[]
 let on=false
 let currentMod=""
 let currentSup=""
-
-
+const lastpick=JSON.parse(localStorage.getItem("lastCity"))||""
+if(lastpick){
+    city.textContent=lastpick[2]
+    async function initial() {
+        const info = await meteo(lastpick[0], lastpick[1])
+        temp.textContent=info.current.temperature_2m
+        rain.textContent=info.current.rain
+        wind.textContent=info.current.wind_speed_10m
+        tip.textContent=getTip(info.current.temperature_2m[0],info.current.wind_speed_10m[0],info.current.rain[0])
+    }
+    initial()
+}
 
 cancelSuprimer.addEventListener("click",()=>{
     alarm.close()
@@ -64,6 +78,16 @@ confirmSuprimer.addEventListener("click",()=>{
 
 add.addEventListener("click",()=>{
     dialog.showModal()
+    errNom.classList.add("invisible")
+    errNomSci.classList.add("invisible")
+    errCat.classList.add("invisible")
+    errExp.classList.add("invisible")
+    errQua.classList.add("invisible")
+    errPri.classList.add("invisible")
+    errURL.classList.add("invisible")
+    on=false                                    
+    currentMod=""                               
+    submit.textContent="Enregistrer la plante"
     nom.value=""
     scientifique.value=""
     defCat.selected=true
@@ -95,26 +119,33 @@ close2.addEventListener("click",()=>{
 
 
 async function loadData() {
+    loading.showModal()
     try{
         const res=await fetch("plants.json")
         if(!res.ok){
             throw new Error("error :${res.status}");
         }
         const data=await res.json()
-        return data
+        
+        return data.plants
     }
     catch(err){
         console.error("error:${err}")
         return []
     }
+    finally{
+        loading.close()
+    }
 }
 
 function afichier(tab,original=[]){
     show.innerHTML=""
+    let count=0
     for(let i=0;i<tab.length;i++){
         if(deleted.some(elm =>elm==tab[i].id)){
             continue
         }
+        count++
         if(modified.map(elm=>elm.id).includes(tab[i].id)){
             tab[i]=modified[modified.findIndex(elm=>elm.id==tab[i].id)]
         }
@@ -220,6 +251,13 @@ function afichier(tab,original=[]){
         show.append(card)
         edit.addEventListener("click",(e)=>{
             e.preventDefault()
+            errNom.classList.add("invisible")
+            errNomSci.classList.add("invisible")
+            errCat.classList.add("invisible")
+            errExp.classList.add("invisible")
+            errQua.classList.add("invisible")
+            errPri.classList.add("invisible")
+            errURL.classList.add("invisible")
             currentMod=tab[i]
             on=true
             nom.value = tab[i].name
@@ -231,35 +269,6 @@ function afichier(tab,original=[]){
             lien.value=tab[i].image
             dialog.showModal()
             submit.textContent="Modifier"
-            submit.addEventListener("click",()=>{
-                if (currentMod==""||regex()) {
-                    return
-                }
-                on=false
-                currentMod.name = nom.value
-                currentMod.scientificName = scientifique.value
-                currentMod.category = categor.value
-                currentMod.exposition = exposition.value
-                currentMod.quantity = Number(quantite.value)
-                currentMod.price = Number(prix.value)
-                currentMod.image = lien.value
-                if(modified.map(elm=>elm.id).includes(currentMod.id)){
-                    modified[modified.findIndex(elm=>elm.id==currentMod.id)]=currentMod
-                }
-                else{
-                    modified.push(currentMod)
-                }
-                localStorage.setItem("modified",JSON.stringify(modified))
-                currentMod=""
-                submit.textContent="Enregistrer la plante"
-                on=false
-                dialog.close()
-                if(original.length){
-                        dashbord(original)
-                        afichier(tab,original)
-                    }
-
-            })
         })
         del.addEventListener("click",()=>{
             currentSup=tab[i]
@@ -273,11 +282,18 @@ function afichier(tab,original=[]){
                     localStorage.setItem("deleted",JSON.stringify(deleted))
                     if(original.length){
                         dashbord(original)
-                        afichier(tab,original)
+                        afichier(filtre(recherche(tri(tab))),original)
                     }
             })
         })
         
+    }
+    counter.textContent=count
+    if(count==0){
+        const message=document.createElement("h2")
+        message.textContent="aucune résultat"
+        message.className="col-span-1 md:col-span-2 lg:col-span-3 text-center text-4xl"
+        show.append(message)
     }
 }
 
@@ -308,7 +324,7 @@ function regex() {
         errExp.classList.remove("invisible")
         valid=true
     }   
-    if(quantite.value<0||quantite.value.trim()==""){
+    if(quantite.value<0||quantite.value.trim()==""||quantite.value.includes(".")){
         errQua.classList.remove("invisible")
         valid=true
     }
@@ -318,7 +334,7 @@ function regex() {
         valid=true
          
     }
-    if( !/^https:\/\/[a-zA-Z0-9._~:\/?#&=%+-]+$/.test(lien.value.trim())&&lien.value.trim()!=""){
+    if( !/^https:\/\/[a-zA-Z0-9._~:\/?#&=%+-]+$/.test(lien.value.trim())&&lien.value.trim()!=""&&lien.value.trim()!="assets//plant-default.png"){
         errURL.classList.remove("invisible")
         valid=true
     }
@@ -330,11 +346,7 @@ function regex() {
 }
 
 function createId(tab) {
-    let id=1;
-    while (tab.some(elm => parseInt(elm.id.split("-")[1]) == id)) {
-        id++
-    }
-    return id
+    return Date.now()
 }
 
 options.className="bg-[#F0D9A8] w-["
@@ -343,7 +355,6 @@ function ajouter(plants) {
     if(regex()){
         return
     }
-    
     let obj={}
     obj.id="plt-"+createId(plants)
     obj.name = nom.value.split(" ").map(elm=>elm.trim()).join(" ")
@@ -353,6 +364,9 @@ function ajouter(plants) {
     obj.quantity = parseInt(quantite.value)
     obj.price = parseFloat(prix.value)
     obj.image = lien.value.trim()
+    if (lien.value.trim()=="") {
+        obj.image = "assets//plant-default.png"
+    }
     library.unshift(obj)
     plants.unshift(obj)
     localStorage.setItem("stock",JSON.stringify(library))
@@ -375,14 +389,32 @@ function dashbord(plants) {
 }
 
 async function geocoding(mot) {
-    const res=await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${mot}&count=4&language=en&format=json`)
-    const data=await res.json()
-    return data
+    try{
+        const res=await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${mot}&count=4&language=en&format=json`)
+        const data=await res.json()
+        if (!res.ok) {
+            throw new Error(`error :${res.status}`);
+        }  
+        return data
+    }catch(err){
+        alert(err)
+        
+    }
 }
 async function meteo(lon,lat) {
-    const res=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&hourly=temperature_2m,wind_speed_10m,rain`)
-    const data=await res.json()
-    return data
+    try{
+        const res=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,wind_speed_10m,rain&timezone=auto`)
+        const data=await res.json()
+        if (!res.ok) {
+            throw new Error(`error :${res.status}`);
+        }     
+        console.log(data);
+           
+        return data
+    }catch(err){
+        alert(err)
+        
+    }
 }
 function getTip(temp, wind, rain) {
     if (rain >= 10) {
@@ -414,17 +446,96 @@ function getTip(temp, wind, rain) {
     }
     return "Forte chaleur : surveillez l’hydratation et ombrez les jeunes plants."
 }
+
+function filtre(tab) {
+    if(categorie.value==""){
+        return tab
+    }
+    return tab.filter(elm=>elm.category==categorie.value)
+}
+function tri(tab) {
+    switch (triValue.value) {
+        case "a":{
+            const copy=[...tab]
+            return copy.sort((a,b)=>a.name.localeCompare((b.name)))
+        }
+        case "z":{
+            const copy=[...tab]
+            return copy.sort((a,b)=>b.name.localeCompare((a.name)))
+        }
+        case ">":{
+            const copy=[...tab]
+            return copy.sort((a,b)=>a.price-b.price)
+        }
+        case "dec":{
+            const copy=[...tab]
+            return copy.sort((a,b)=>b.price-a.price)
+        }
+        case "quan>":{
+            const copy=[...tab]
+            return copy.sort((a,b)=>a.quantity-b.quantity)
+        }
+        case "quanDec":{
+            const copy=[...tab]
+            return copy.sort((a,b)=>b.quantity-a.quantity)
+        }
+    
+        default:{
+            return tab
+        }
+    }
+}
+function recherche(tab) {
+    return tab.filter((elm)=>{
+        if (elm.name.toLowerCase().includes(rechercheValue.value.trim().toLowerCase())||elm.scientificName.toLowerCase().includes(rechercheValue.value.trim().toLowerCase())) {
+            return true
+        }
+    })
+}
+
+
 async function init() {
-    const plants=[...library,...(await loadData()).plants]  
+    const plants=[...library,...await loadData()] 
     afichier(plants,plants)
     submit.addEventListener("click",()=>{
         if(!on){
             ajouter(plants)
-            afichier(plants)
+            afichier(filtre(recherche(tri(plants))),plants)
         }
+        else{
+        if (currentMod==""||regex()) {
+            return
+        }
+        on=false
+        currentMod.name = nom.value
+        currentMod.scientificName = scientifique.value
+        currentMod.category = categor.value
+        currentMod.exposition = exposition.value
+        currentMod.quantity = Number(quantite.value)
+        currentMod.price = Number(prix.value)
+        currentMod.image = lien.value
+        if(modified.map(elm=>elm.id).includes(currentMod.id)){
+            modified[modified.findIndex(elm=>elm.id==currentMod.id)]=currentMod
+        }
+        else{
+            modified.push(currentMod)
+        }
+        localStorage.setItem("modified",JSON.stringify(modified))
+        currentMod=""
+        submit.textContent="Enregistrer la plante"
+        dialog.close()
+        dashbord(plants)
+        afichier(filtre(recherche(tri(plants))),plants)
+    }
     })
     dashbord(plants)
-    
+    refresh.addEventListener("click",()=>{
+        rechercheValue.value = "";
+        categorie.value = "";
+        triValue.value = "";
+
+        afichier(filtre(recherche(tri(plants))),plants)
+    })
     lookupW.addEventListener("input", async () => {
         const selected = Array.from(options.options).find(
             option => option.value === lookupW.value
@@ -433,10 +544,11 @@ async function init() {
         if (selected) {
             city.textContent = selected.dataset.city
             const info = await meteo(selected.dataset.lon, selected.dataset.lat)
-            temp.textContent=info.hourly.temperature_2m[0]
-            rain.textContent=info.hourly.rain[0]
-            wind.textContent=info.hourly.wind_speed_10m[0]
-            tip.textContent=getTip(info.hourly.temperature_2m[0],info.hourly.wind_speed_10m[0],info.hourly.rain[0])
+            temp.textContent=info.current.temperature_2m
+            rain.textContent=info.current.rain
+            wind.textContent=info.current.wind_speed_10m
+            tip.textContent=getTip(info.current.temperature_2m[0],info.current.wind_speed_10m[0],info.current.rain[0])
+            localStorage.setItem("lastCity",JSON.stringify([selected.dataset.lon,selected.dataset.lat,selected.dataset.city]))
             return
         }
 
@@ -456,8 +568,58 @@ async function init() {
             options.appendChild(option)
         })
     })
+    nom.addEventListener("input",()=>{
+        errNom.classList.add("invisible")
+        if(!/^[a-zA-ZàâäçéèêëîïôöùûüÿœæÀÂÄÇÉÈÊËÎÏÔÖÙÛÜŸŒÆ]{2,}(\s[a-zA-ZàâäçéèêëîïôöùûüÿœæÀÂÄÇÉÈÊËÎÏÔÖÙÛÜŸŒÆ]{2,}){0,}$/.test(nom.value.trim())){
+            errNom.classList.remove("invisible")
+        }   
+    })
+    scientifique.addEventListener("input",()=>{
+        errNomSci.classList.add("invisible")
+        if( !/^[a-zA-ZàâäçéèêëîïôöùûüÿœæÀÂÄÇÉÈÊËÎÏÔÖÙÛÜŸŒÆ]{2,}(\s[a-zA-ZàâäçéèêëîïôöùûüÿœæÀÂÄÇÉÈÊËÎÏÔÖÙÛÜŸŒÆ]{2,}){0,}$/.test(scientifique.value.trim())){
+            errNomSci.classList.remove("invisible")
+        }
+    })
+    categor.addEventListener("change",()=>{
+        errCat.classList.add("invisible")
+        if(categor.value=="" ){
+        errCat.classList.remove("invisible")
+    }
+    })
+    exposition.addEventListener("change",()=>{
+        errExp.classList.add("invisible")
+        if(exposition.value.trim()=="" ){
+            errExp.classList.remove("invisible")
+        } 
+    })
+    quantite.addEventListener("input",()=>{
+        errQua.classList.add("invisible")
+        if(quantite.value<0||quantite.value.trim()==""||quantite.value.includes(".")){
+            errQua.classList.remove("invisible")
+        }
+    })
+    prix.addEventListener("input",()=>{
+        errPri.classList.add("invisible")
+        if(prix.value<=0){
+            errPri.classList.remove("invisible")
+        }
+    })
+    lien.addEventListener("input",()=>{
+        errURL.classList.add("invisible")
+        if( !/^https:\/\/[a-zA-Z0-9._~:\/?#&=%+-]+$/.test(lien.value.trim())&&lien.value.trim()!=""&&lien.value.trim()!="assets//plant-default.png"){
+            errURL.classList.remove("invisible")
+        }
+    })
     
-
+    rechercheValue.addEventListener("input",()=>{
+        afichier(filtre(recherche(tri(plants))),plants)
+    })
+    triValue.addEventListener("change",()=>{
+        afichier(filtre(recherche(tri(plants))),plants)
+    })
+    categorie.addEventListener("change",()=>{
+        afichier(filtre(recherche(tri(plants))),plants)
+    })
 }
 
 init()
