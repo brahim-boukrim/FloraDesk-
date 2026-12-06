@@ -1,82 +1,82 @@
-const add=document.querySelector("#ajouter")
-const dialog=document.querySelector("#dialog")
-const close1=document.querySelector("#close1")
-const close2=document.querySelector("#close2")
-const show=document.querySelector("#show")
-const nom=document.querySelector("#nom")
-const scientifique=document.querySelector("#scientifique")
-const categor=document.querySelector("#categor")
-const exposition=document.querySelector("#exposition")
-const quantite=document.querySelector("#quantite")
-const prix=document.querySelector("#prix")
-const lien=document.querySelector("#lien")
-const submit=document.querySelector("#submit")
-const ref=document.querySelector("#ref")
-const txtRef=document.querySelector("#txtRef")
-const stock=document.querySelector("#stock")
-const revenue=document.querySelector("#revenue")
-const moyen=document.querySelector("#moyen")
-const crit=document.querySelector("#crit")
-const txtCrit=document.querySelector("#txtCrit")
-const errNom=document.querySelector("#errNom")
-const errNomSci=document.querySelector("#errNomSci")
-const errCat=document.querySelector("#errCat")
-const errExp=document.querySelector("#errExp")
-const errQua=document.querySelector("#errQua")
-const errPri=document.querySelector("#errPri")
-const errURL=document.querySelector("#errURL")
-const defExp=document.querySelector("#defExp")
-const defCat=document.querySelector("#defCat")
-const alarm=document.querySelector("#suprimer")
-const cancelSuprimer=document.querySelector("#cancelSuprimer")
-const closeSuprimer=document.querySelector("#closeSuprimer")
-const confirmSuprimer=document.querySelector("#confirmSuprimer")
-const lookupW=document.querySelector("#lookupW")
-const options=document.querySelector("#options")
-const rain=document.querySelector("#rain")
-const wind=document.querySelector("#wind")
-const city=document.querySelector("#city")
-const temp=document.querySelector("#temp")
-const tip=document.querySelector("#tip")
-const categorie=document.querySelector("#categorie")
-const triValue=document.querySelector("#tri")
-const rechercheValue=document.querySelector("#recherche")
-const counter=document.querySelector("#counter")
-const loading=document.querySelector("#loading")
-const refresh=document.querySelector("#refresh")
+const add = document.querySelector("#ajouter")
+const dialog = document.querySelector("#dialog")
+const close1 = document.querySelector("#close1")
+const close2 = document.querySelector("#close2")
+const show = document.querySelector("#show")
+const nom = document.querySelector("#nom")
+const scientifique = document.querySelector("#scientifique")
+const categor = document.querySelector("#categor")
+const exposition = document.querySelector("#exposition")
+const quantite = document.querySelector("#quantite")
+const prix = document.querySelector("#prix")
+const lien = document.querySelector("#lien")
+const submit = document.querySelector("#submit")
+const ref = document.querySelector("#ref")
+const txtRef = document.querySelector("#txtRef")
+const stock = document.querySelector("#stock")
+const revenue = document.querySelector("#revenue")
+const moyen = document.querySelector("#moyen")
+const crit = document.querySelector("#crit")
+const txtCrit = document.querySelector("#txtCrit")
+const errNom = document.querySelector("#errNom")
+const errNomSci = document.querySelector("#errNomSci")
+const errCat = document.querySelector("#errCat")
+const errExp = document.querySelector("#errExp")
+const errQua = document.querySelector("#errQua")
+const errPri = document.querySelector("#errPri")
+const errURL = document.querySelector("#errURL")
+const defExp = document.querySelector("#defExp")
+const defCat = document.querySelector("#defCat")
+const alarm = document.querySelector("#suprimer")
+const cancelSuprimer = document.querySelector("#cancelSuprimer")
+const closeSuprimer = document.querySelector("#closeSuprimer")
+const confirmSuprimer = document.querySelector("#confirmSuprimer")
+const lookupW = document.querySelector("#lookupW")
+const options = document.querySelector("#options")
+const rain = document.querySelector("#rain")
+const wind = document.querySelector("#wind")
+const city = document.querySelector("#city")
+const temp = document.querySelector("#temp")
+const tip = document.querySelector("#tip")
+const categorie = document.querySelector("#categorie")
+const triValue = document.querySelector("#tri")
+const rechercheValue = document.querySelector("#recherche")
+const counter = document.querySelector("#counter")
+const loading = document.querySelector("#loading")
+const refresh = document.querySelector("#refresh")
 
 
-const library=JSON.parse(localStorage.getItem("stock"))||[]
-const deleted=JSON.parse(localStorage.getItem("deleted"))||[]
-const modified=JSON.parse(localStorage.getItem("modified"))||[]
+const library = JSON.parse(localStorage.getItem("stock")) || []
+const deleted = JSON.parse(localStorage.getItem("deleted")) || []
+const modified = JSON.parse(localStorage.getItem("modified")) || []
 
-let on=false
-let currentMod=""
-let currentSup=""
-const lastpick=JSON.parse(localStorage.getItem("lastCity"))||""
-if(lastpick){
-    city.textContent=lastpick[2]
+let on = false
+let currentMod = ""
+let currentSup = ""
+const lastpick = JSON.parse(localStorage.getItem("lastCity")) || ""
+if (lastpick) {
+    city.textContent = lastpick[2]
     async function initial() {
         const info = await meteo(lastpick[0], lastpick[1])
-        temp.textContent=info.current.temperature_2m
-        rain.textContent=info.current.rain
-        wind.textContent=info.current.wind_speed_10m
-        tip.textContent=getTip(info.current.temperature_2m[0],info.current.wind_speed_10m[0],info.current.rain[0])
+        temp.textContent = info.current.temperature_2m
+        rain.textContent = info.current.rain
+        wind.textContent = info.current.wind_speed_10m
+        tip.textContent = getTip(info.current.temperature_2m, info.current.wind_speed_10m, info.current.rain)
     }
     initial()
 }
 
-cancelSuprimer.addEventListener("click",()=>{
+cancelSuprimer.addEventListener("click", () => {
     alarm.close()
 })
-closeSuprimer.addEventListener("click",()=>{
+closeSuprimer.addEventListener("click", () => {
     alarm.close()
 })
-confirmSuprimer.addEventListener("click",()=>{
+confirmSuprimer.addEventListener("click", () => {
     alarm.close()
 })
 
-add.addEventListener("click",()=>{
+add.addEventListener("click", () => {
     dialog.showModal()
     errNom.classList.add("invisible")
     errNomSci.classList.add("invisible")
@@ -85,17 +85,17 @@ add.addEventListener("click",()=>{
     errQua.classList.add("invisible")
     errPri.classList.add("invisible")
     errURL.classList.add("invisible")
-    on=false                                    
-    currentMod=""                               
-    submit.textContent="Enregistrer la plante"
-    nom.value=""
-    scientifique.value=""
-    defCat.selected=true
-    defExp.selected=true
-    exposition.value=""
-    quantite.value=""
-    prix.value=""
-    lien.value=""
+    on = false
+    currentMod = ""
+    submit.textContent = "Enregistrer la plante"
+    nom.value = ""
+    scientifique.value = ""
+    defCat.selected = true
+    defExp.selected = true
+    exposition.value = ""
+    quantite.value = ""
+    prix.value = ""
+    lien.value = ""
     errNom.classList.add("invisible")
     errNomSci.classList.add("invisible")
     errCat.classList.add("invisible")
@@ -104,50 +104,50 @@ add.addEventListener("click",()=>{
     errPri.classList.add("invisible")
     errURL.classList.add("invisible")
 })
-close1.addEventListener("click",()=>{
+close1.addEventListener("click", () => {
     dialog.close()
-    currentMod=""
-    on=false
-    submit.textContent="Enregistrer la plante"
+    currentMod = ""
+    on = false
+    submit.textContent = "Enregistrer la plante"
 })
-close2.addEventListener("click",()=>{
+close2.addEventListener("click", () => {
     dialog.close()
-    currentMod=""
-    on=false
-    submit.textContent="Enregistrer la plante"
+    currentMod = ""
+    on = false
+    submit.textContent = "Enregistrer la plante"
 })
 
 
 async function loadData() {
     loading.showModal()
-    try{
-        const res=await fetch("plants.json")
-        if(!res.ok){
+    try {
+        const res = await fetch("plants.json")
+        if (!res.ok) {
             throw new Error("error :${res.status}");
         }
-        const data=await res.json()
-        
+        const data = await res.json()
+
         return data.plants
     }
-    catch(err){
+    catch (err) {
         console.error("error:${err}")
         return []
     }
-    finally{
+    finally {
         loading.close()
     }
 }
 
-function afichier(tab,original=[]){
-    show.innerHTML=""
-    let count=0
-    for(let i=0;i<tab.length;i++){
-        if(deleted.some(elm =>elm==tab[i].id)){
+function afichier(tab, original = []) {
+    show.innerHTML = ""
+    let count = 0
+    for (let i = 0; i < tab.length; i++) {
+        if (deleted.some(elm => elm == tab[i].id)) {
             continue
         }
         count++
-        if(modified.map(elm=>elm.id).includes(tab[i].id)){
-            tab[i]=modified[modified.findIndex(elm=>elm.id==tab[i].id)]
+        if (modified.map(elm => elm.id).includes(tab[i].id)) {
+            tab[i] = modified[modified.findIndex(elm => elm.id == tab[i].id)]
         }
         const card = document.createElement("div")
         card.className = "bg-white rounded-2xl p-2"
@@ -168,7 +168,7 @@ function afichier(tab,original=[]){
 
         const badge = document.createElement("p")
         badge.className = "px-1.5 h-fit rounded-xl text-[13px] md:py-0.5"
-        if ( tab[i].category == "Plante d'intérieur") {
+        if (tab[i].category == "Plante d'intérieur") {
             badge.classList.add("bg-[#E1EEE4]", "text-[#2F6A47]")
         }
         else if (tab[i].category == "Aromatique") {
@@ -211,13 +211,13 @@ function afichier(tab,original=[]){
         label2.textContent = "quantité"
         const value2 = document.createElement("p")
         value2.textContent = tab[i].quantity + " unites"
-        if(tab[i].quantity<=5){
+        if (tab[i].quantity <= 5) {
             const notice = document.createElement("p")
             notice.className = "px-1 h-fit rounded-xl bg-[#FBEBDD] text-[#9A4010] text-[12px] md:py-0.5"
-            notice.textContent="Stock critique"
-            badgeRow.append(badge,notice)
-            card.classList.add("border-2","border-[#CC6B2C]")
-        }else{badgeRow.append(badge)}
+            notice.textContent = "Stock critique"
+            badgeRow.append(badge, notice)
+            card.classList.add("border-2", "border-[#CC6B2C]")
+        } else { badgeRow.append(badge) }
         const row3 = document.createElement("div")
         row3.className = "justify-between md:flex"
         const label3 = document.createElement("p")
@@ -249,7 +249,7 @@ function afichier(tab,original=[]){
 
         card.append(top, details, actions)
         show.append(card)
-        edit.addEventListener("click",(e)=>{
+        edit.addEventListener("click", (e) => {
             e.preventDefault()
             errNom.classList.add("invisible")
             errNomSci.classList.add("invisible")
@@ -258,41 +258,41 @@ function afichier(tab,original=[]){
             errQua.classList.add("invisible")
             errPri.classList.add("invisible")
             errURL.classList.add("invisible")
-            currentMod=tab[i]
-            on=true
+            currentMod = tab[i]
+            on = true
             nom.value = tab[i].name
             scientifique.value = tab[i].scientificName
             categor.value = tab[i].category;
             exposition.value = tab[i].exposition
             quantite.value = tab[i].quantity
             prix.value = tab[i].price
-            lien.value=tab[i].image
+            lien.value = tab[i].image
             dialog.showModal()
-            submit.textContent="Modifier"
+            submit.textContent = "Modifier"
         })
-        del.addEventListener("click",()=>{
-            currentSup=tab[i]
+        del.addEventListener("click", () => {
+            currentSup = tab[i]
             alarm.showModal()
-            confirmSuprimer.addEventListener("click",()=>{
-                    if(tab[i]!=currentSup){
-                        return
-                    }
-                    currentSup=""
-                    deleted.push(tab[i].id)
-                    localStorage.setItem("deleted",JSON.stringify(deleted))
-                    if(original.length){
-                        dashbord(original)
-                        afichier(filtre(recherche(tri(tab))),original)
-                    }
+            confirmSuprimer.addEventListener("click", () => {
+                if (tab[i] != currentSup) {
+                    return
+                }
+                currentSup = ""
+                deleted.push(tab[i].id)
+                localStorage.setItem("deleted", JSON.stringify(deleted))
+                if (original.length) {
+                    dashbord(original)
+                    afichier(filtre(recherche(tri(tab))), original)
+                }
             })
         })
-        
+
     }
-    counter.textContent=count
-    if(count==0){
-        const message=document.createElement("h2")
-        message.textContent="aucune résultat"
-        message.className="col-span-1 md:col-span-2 lg:col-span-3 text-center text-4xl"
+    counter.textContent = count
+    if (count == 0) {
+        const message = document.createElement("h2")
+        message.textContent = "aucune résultat"
+        message.className = "col-span-1 md:col-span-2 lg:col-span-3 text-center text-4xl"
         show.append(message)
     }
 }
@@ -306,40 +306,40 @@ function regex() {
     errPri.classList.add("invisible")
     errURL.classList.add("invisible")
 
-    let valid=false
+    let valid = false
 
-    if(!/^[a-zA-ZàâäçéèêëîïôöùûüÿœæÀÂÄÇÉÈÊËÎÏÔÖÙÛÜŸŒÆ]{2,}(\s[a-zA-ZàâäçéèêëîïôöùûüÿœæÀÂÄÇÉÈÊËÎÏÔÖÙÛÜŸŒÆ]{2,}){0,}$/.test(nom.value.trim())){
+    if (!/^[a-zA-ZàâäçéèêëîïôöùûüÿœæÀÂÄÇÉÈÊËÎÏÔÖÙÛÜŸŒÆ]{2,}(\s[a-zA-ZàâäçéèêëîïôöùûüÿœæÀÂÄÇÉÈÊËÎÏÔÖÙÛÜŸŒÆ]{2,}){0,}$/.test(nom.value.trim())) {
         errNom.classList.remove("invisible")
-        valid=true
+        valid = true
     }
-    if( !/^[a-zA-ZàâäçéèêëîïôöùûüÿœæÀÂÄÇÉÈÊËÎÏÔÖÙÛÜŸŒÆ]{2,}(\s[a-zA-ZàâäçéèêëîïôöùûüÿœæÀÂÄÇÉÈÊËÎÏÔÖÙÛÜŸŒÆ]{2,}){0,}$/.test(scientifique.value.trim())){
+    if (!/^[a-zA-ZàâäçéèêëîïôöùûüÿœæÀÂÄÇÉÈÊËÎÏÔÖÙÛÜŸŒÆ]{2,}(\s[a-zA-ZàâäçéèêëîïôöùûüÿœæÀÂÄÇÉÈÊËÎÏÔÖÙÛÜŸŒÆ]{2,}){0,}$/.test(scientifique.value.trim())) {
         errNomSci.classList.remove("invisible")
-        valid=true
+        valid = true
     }
-    if(categor.value=="" ){
+    if (categor.value == "") {
         errCat.classList.remove("invisible")
-        valid=true
+        valid = true
     }
-    if(exposition.value.trim()=="" ){
+    if (exposition.value.trim() == "") {
         errExp.classList.remove("invisible")
-        valid=true
-    }   
-    if(quantite.value<0||quantite.value.trim()==""||quantite.value.includes(".")){
+        valid = true
+    }
+    if (quantite.value < 0 || quantite.value.trim() == "" || quantite.value.includes(".")) {
         errQua.classList.remove("invisible")
-        valid=true
+        valid = true
     }
-    
-    if(prix.value<=0){
+
+    if (prix.value <= 0) {
         errPri.classList.remove("invisible")
-        valid=true
-         
+        valid = true
+
     }
-    if( !/^https:\/\/[a-zA-Z0-9._~:\/?#&=%+-]+$/.test(lien.value.trim())&&lien.value.trim()!=""&&lien.value.trim()!="assets//plant-default.png"){
+    if (!/^https:\/\/[a-zA-Z0-9._~:\/?#&=%+-]+$/.test(lien.value.trim()) && lien.value.trim() != "" && lien.value.trim() != "assets//plant-default.png") {
         errURL.classList.remove("invisible")
-        valid=true
+        valid = true
     }
-    
-    if(valid){
+
+    if (valid) {
         return true
     }
     return false
@@ -349,71 +349,72 @@ function createId(tab) {
     return Date.now()
 }
 
-options.className="bg-[#F0D9A8] w-["
+options.className = "bg-[#F0D9A8] w-["
 function ajouter(plants) {
 
-    if(regex()){
+    if (regex()) {
         return
     }
-    let obj={}
-    obj.id="plt-"+createId(plants)
-    obj.name = nom.value.split(" ").map(elm=>elm.trim()).join(" ")
-    obj.scientificName = scientifique.value.split(" ").map(elm=>elm.trim()).join(" ")
+    let obj = {}
+    obj.id = "plt-" + createId(plants)
+    obj.name = nom.value.split(" ").map(elm => elm.trim()).join(" ")
+    obj.scientificName = scientifique.value.split(" ").map(elm => elm.trim()).join(" ")
     obj.category = categor.value
     obj.exposition = exposition.value
     obj.quantity = parseInt(quantite.value)
     obj.price = parseFloat(prix.value)
     obj.image = lien.value.trim()
-    if (lien.value.trim()=="") {
+    if (lien.value.trim() == "") {
         obj.image = "assets//plant-default.png"
     }
     library.unshift(obj)
     plants.unshift(obj)
-    localStorage.setItem("stock",JSON.stringify(library))
+    localStorage.setItem("stock", JSON.stringify(library))
     dashbord(plants)
     dialog.close()
 }
 
 function dashbord(plants) {
-    const copy=[...plants].filter((elm)=>!deleted.includes(elm.id))
-    ref.textContent = copy.filter((elm)=>elm.quantity>0).length
-    txtRef.textContent=ref.textContent
+    const copy = [...plants].filter((elm) => !deleted.includes(elm.id))
+    ref.textContent = copy.filter((elm) => elm.quantity > 0).length
+    txtRef.textContent = ref.textContent
 
-    stock.textContent=copy.reduce((tot,elm)=>tot+elm.quantity,0)
+    stock.textContent = copy.reduce((tot, elm) => tot + elm.quantity, 0)
+
+    revenue.textContent = copy.reduce((tot, elm) => tot + elm.price * elm.quantity, 0)
+    moyen.textContent = parseInt(revenue.textContent / stock.textContent)
+
+    crit.textContent = copy.filter((elm) => elm.quantity <= 5).length
+    txtCrit.textContent = copy.filter((elm) => elm.quantity <= 5).map(elm => elm.name).join(",")
     
-    revenue.textContent=copy.reduce((tot,elm)=>tot+elm.price*elm.quantity,0)
-    moyen.textContent=parseInt(revenue.textContent/stock.textContent)
-
-    crit.textContent=copy.filter((elm)=>elm.quantity<=5).length
-    txtCrit.textContent=copy.filter((elm)=>elm.quantity<=5).map(elm=>elm.name).join(",")
 }
 
 async function geocoding(mot) {
-    try{
-        const res=await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${mot}&count=4&language=en&format=json`)
-        const data=await res.json()
+    try {
+        const res = await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${mot}&count=4&language=en&format=json`)
+        const data = await res.json()
         if (!res.ok) {
             throw new Error(`error :${res.status}`);
-        }  
+        }
         return data
-    }catch(err){
+    } catch (err) {
         alert(err)
-        
+
     }
 }
-async function meteo(lon,lat) {
-    try{
-        const res=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,wind_speed_10m,rain&timezone=auto`)
-        const data=await res.json()
+async function meteo(lon, lat) {
+    try {
+        const res = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,wind_speed_10m,rain&timezone=auto`)
+        const data = await res.json()
         if (!res.ok) {
             throw new Error(`error :${res.status}`);
-        }     
+        }
         console.log(data);
-           
+
         return data
-    }catch(err){
+    } catch (err) {
         alert(err)
-        
+
     }
 }
 function getTip(temp, wind, rain) {
@@ -448,46 +449,46 @@ function getTip(temp, wind, rain) {
 }
 
 function filtre(tab) {
-    if(categorie.value==""){
+    if (categorie.value == "") {
         return tab
     }
-    return tab.filter(elm=>elm.category==categorie.value)
+    return tab.filter(elm => elm.category == categorie.value)
 }
 function tri(tab) {
     switch (triValue.value) {
-        case "a":{
-            const copy=[...tab]
-            return copy.sort((a,b)=>a.name.localeCompare((b.name)))
+        case "a": {
+            const copy = [...tab]
+            return copy.sort((a, b) => a.name.localeCompare((b.name)))
         }
-        case "z":{
-            const copy=[...tab]
-            return copy.sort((a,b)=>b.name.localeCompare((a.name)))
+        case "z": {
+            const copy = [...tab]
+            return copy.sort((a, b) => b.name.localeCompare((a.name)))
         }
-        case ">":{
-            const copy=[...tab]
-            return copy.sort((a,b)=>a.price-b.price)
+        case ">": {
+            const copy = [...tab]
+            return copy.sort((a, b) => a.price - b.price)
         }
-        case "dec":{
-            const copy=[...tab]
-            return copy.sort((a,b)=>b.price-a.price)
+        case "dec": {
+            const copy = [...tab]
+            return copy.sort((a, b) => b.price - a.price)
         }
-        case "quan>":{
-            const copy=[...tab]
-            return copy.sort((a,b)=>a.quantity-b.quantity)
+        case "quan>": {
+            const copy = [...tab]
+            return copy.sort((a, b) => a.quantity - b.quantity)
         }
-        case "quanDec":{
-            const copy=[...tab]
-            return copy.sort((a,b)=>b.quantity-a.quantity)
+        case "quanDec": {
+            const copy = [...tab]
+            return copy.sort((a, b) => b.quantity - a.quantity)
         }
-    
-        default:{
+
+        default: {
             return tab
         }
     }
 }
 function recherche(tab) {
-    return tab.filter((elm)=>{
-        if (elm.name.toLowerCase().includes(rechercheValue.value.trim().toLowerCase())||elm.scientificName.toLowerCase().includes(rechercheValue.value.trim().toLowerCase())) {
+    return tab.filter((elm) => {
+        if (elm.name.toLowerCase().includes(rechercheValue.value.trim().toLowerCase()) || elm.scientificName.toLowerCase().includes(rechercheValue.value.trim().toLowerCase())) {
             return true
         }
     })
@@ -495,66 +496,67 @@ function recherche(tab) {
 
 
 async function init() {
-    const plants=[...library,...await loadData()] 
-    afichier(plants,plants)
-    submit.addEventListener("click",()=>{
-        if(!on){
+    const plants = [...library, ...await loadData()]
+    afichier(plants, plants)
+    submit.addEventListener("click", () => {
+        if (!on) {
             ajouter(plants)
-            afichier(filtre(recherche(tri(plants))),plants)
+            afichier(filtre(recherche(tri(plants))), plants)
         }
-        else{
-        if (currentMod==""||regex()) {
-            return
+        else {
+            if (currentMod == "" || regex()) {
+                return
+            }
+            on = false
+            currentMod.name = nom.value
+            currentMod.scientificName = scientifique.value
+            currentMod.category = categor.value
+            currentMod.exposition = exposition.value
+            currentMod.quantity = Number(quantite.value)
+            currentMod.price = Number(prix.value)
+            currentMod.image = lien.value
+            if (modified.map(elm => elm.id).includes(currentMod.id)) {
+                modified[modified.findIndex(elm => elm.id == currentMod.id)] = currentMod
+            }
+            else {
+                modified.push(currentMod)
+            }
+            localStorage.setItem("modified", JSON.stringify(modified))
+            currentMod = ""
+            submit.textContent = "Enregistrer la plante"
+            dialog.close()
+            dashbord(plants)
+            afichier(filtre(recherche(tri(plants))), plants)
         }
-        on=false
-        currentMod.name = nom.value
-        currentMod.scientificName = scientifique.value
-        currentMod.category = categor.value
-        currentMod.exposition = exposition.value
-        currentMod.quantity = Number(quantite.value)
-        currentMod.price = Number(prix.value)
-        currentMod.image = lien.value
-        if(modified.map(elm=>elm.id).includes(currentMod.id)){
-            modified[modified.findIndex(elm=>elm.id==currentMod.id)]=currentMod
-        }
-        else{
-            modified.push(currentMod)
-        }
-        localStorage.setItem("modified",JSON.stringify(modified))
-        currentMod=""
-        submit.textContent="Enregistrer la plante"
-        dialog.close()
-        dashbord(plants)
-        afichier(filtre(recherche(tri(plants))),plants)
-    }
     })
     dashbord(plants)
-    refresh.addEventListener("click",()=>{
+    refresh.addEventListener("click", () => {
         rechercheValue.value = "";
         categorie.value = "";
         triValue.value = "";
 
-        afichier(filtre(recherche(tri(plants))),plants)
+        afichier(filtre(recherche(tri(plants))), plants)
     })
     lookupW.addEventListener("input", async () => {
         const selected = Array.from(options.options).find(
             option => option.value === lookupW.value
         )
-        
+
         if (selected) {
             city.textContent = selected.dataset.city
             const info = await meteo(selected.dataset.lon, selected.dataset.lat)
-            temp.textContent=info.current.temperature_2m
-            rain.textContent=info.current.rain
-            wind.textContent=info.current.wind_speed_10m
-            tip.textContent=getTip(info.current.temperature_2m[0],info.current.wind_speed_10m[0],info.current.rain[0])
-            localStorage.setItem("lastCity",JSON.stringify([selected.dataset.lon,selected.dataset.lat,selected.dataset.city]))
+            temp.textContent = info.current.temperature_2m
+            rain.textContent = info.current.rain
+            wind.textContent = info.current.wind_speed_10m
+            tip.textContent = getTip(info.current.temperature_2m, info.current.wind_speed_10m, info.current.rain)
+            localStorage.setItem("lastCity", JSON.stringify([selected.dataset.lon, selected.dataset.lat, selected.dataset.city]))
             return
         }
 
         const mot = lookupW.value.split(",")[0].trim()
-        if (mot.length < 2){
-             return}
+        if (mot.length < 2) {
+            return
+        }
 
         const tmp = (await geocoding(mot)).results
         options.innerHTML = ""
@@ -568,57 +570,57 @@ async function init() {
             options.appendChild(option)
         })
     })
-    nom.addEventListener("input",()=>{
+    nom.addEventListener("input", () => {
         errNom.classList.add("invisible")
-        if(!/^[a-zA-ZàâäçéèêëîïôöùûüÿœæÀÂÄÇÉÈÊËÎÏÔÖÙÛÜŸŒÆ]{2,}(\s[a-zA-ZàâäçéèêëîïôöùûüÿœæÀÂÄÇÉÈÊËÎÏÔÖÙÛÜŸŒÆ]{2,}){0,}$/.test(nom.value.trim())){
+        if (!/^[a-zA-ZàâäçéèêëîïôöùûüÿœæÀÂÄÇÉÈÊËÎÏÔÖÙÛÜŸŒÆ]{2,}(\s[a-zA-ZàâäçéèêëîïôöùûüÿœæÀÂÄÇÉÈÊËÎÏÔÖÙÛÜŸŒÆ]{2,}){0,}$/.test(nom.value.trim())) {
             errNom.classList.remove("invisible")
-        }   
+        }
     })
-    scientifique.addEventListener("input",()=>{
+    scientifique.addEventListener("input", () => {
         errNomSci.classList.add("invisible")
-        if( !/^[a-zA-ZàâäçéèêëîïôöùûüÿœæÀÂÄÇÉÈÊËÎÏÔÖÙÛÜŸŒÆ]{2,}(\s[a-zA-ZàâäçéèêëîïôöùûüÿœæÀÂÄÇÉÈÊËÎÏÔÖÙÛÜŸŒÆ]{2,}){0,}$/.test(scientifique.value.trim())){
+        if (!/^[a-zA-ZàâäçéèêëîïôöùûüÿœæÀÂÄÇÉÈÊËÎÏÔÖÙÛÜŸŒÆ]{2,}(\s[a-zA-ZàâäçéèêëîïôöùûüÿœæÀÂÄÇÉÈÊËÎÏÔÖÙÛÜŸŒÆ]{2,}){0,}$/.test(scientifique.value.trim())) {
             errNomSci.classList.remove("invisible")
         }
     })
-    categor.addEventListener("change",()=>{
+    categor.addEventListener("change", () => {
         errCat.classList.add("invisible")
-        if(categor.value=="" ){
-        errCat.classList.remove("invisible")
-    }
+        if (categor.value == "") {
+            errCat.classList.remove("invisible")
+        }
     })
-    exposition.addEventListener("change",()=>{
+    exposition.addEventListener("change", () => {
         errExp.classList.add("invisible")
-        if(exposition.value.trim()=="" ){
+        if (exposition.value.trim() == "") {
             errExp.classList.remove("invisible")
-        } 
+        }
     })
-    quantite.addEventListener("input",()=>{
+    quantite.addEventListener("input", () => {
         errQua.classList.add("invisible")
-        if(quantite.value<0||quantite.value.trim()==""||quantite.value.includes(".")){
+        if (quantite.value < 0 || quantite.value.trim() == "" || quantite.value.includes(".")) {
             errQua.classList.remove("invisible")
         }
     })
-    prix.addEventListener("input",()=>{
+    prix.addEventListener("input", () => {
         errPri.classList.add("invisible")
-        if(prix.value<=0){
+        if (prix.value <= 0) {
             errPri.classList.remove("invisible")
         }
     })
-    lien.addEventListener("input",()=>{
+    lien.addEventListener("input", () => {
         errURL.classList.add("invisible")
-        if( !/^https:\/\/[a-zA-Z0-9._~:\/?#&=%+-]+$/.test(lien.value.trim())&&lien.value.trim()!=""&&lien.value.trim()!="assets//plant-default.png"){
+        if (!/^https:\/\/[a-zA-Z0-9._~:\/?#&=%+-]+$/.test(lien.value.trim()) && lien.value.trim() != "" && lien.value.trim() != "assets//plant-default.png") {
             errURL.classList.remove("invisible")
         }
     })
-    
-    rechercheValue.addEventListener("input",()=>{
-        afichier(filtre(recherche(tri(plants))),plants)
+
+    rechercheValue.addEventListener("input", () => {
+        afichier(filtre(recherche(tri(plants))), plants)
     })
-    triValue.addEventListener("change",()=>{
-        afichier(filtre(recherche(tri(plants))),plants)
+    triValue.addEventListener("change", () => {
+        afichier(filtre(recherche(tri(plants))), plants)
     })
-    categorie.addEventListener("change",()=>{
-        afichier(filtre(recherche(tri(plants))),plants)
+    categorie.addEventListener("change", () => {
+        afichier(filtre(recherche(tri(plants))), plants)
     })
 }
 
